@@ -17,11 +17,11 @@
         </svg>
         <span class="logo-text">AI Kanban</span>
       </div>
-      <nav class="app-nav">
-        <button class="nav-btn active">看板</button>
-        <button class="nav-btn">时间线</button>
-        <button class="nav-btn">统计</button>
-      </nav>
+     <nav class="app-nav">
+        <button class="nav-btn active" data-view="board">看板</button>
+        <button class="nav-btn" data-view="timeline">时间线</button>
+        <button class="nav-btn" data-view="stats">统计</button>
+     </nav>
     </div>
     <div class="app-bar-right">
       <button class="primary-btn" id="addTaskBtn">
@@ -35,22 +35,57 @@
   <div class="main-layout">
     <!-- Board Container -->
     <div class="board-area">
-      <div class="board-header">
-        <div class="board-info">
-          <h2>项目看板</h2>
-          <span class="board-subtitle" id="taskTotal">共 0 个任务</span>
+     <div class="board-header">
+       <div class="board-info">
+         <h2>项目看板</h2>
+         <span class="board-subtitle" id="taskTotal">共 0 个任务</span>
+       </div>
+        <div class="board-actions">
+          <button class="secondary-btn" id="batchModeBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            批量操作
+          </button>
+        </div>
+     </div>
+      <!-- Batch Toolbar -->
+      <div class="batch-toolbar" id="batchToolbar" style="display:none">
+        <label class="batch-select-all">
+          <input type="checkbox" id="selectAllCheck">
+          <span>全选</span>
+        </label>
+        <span class="batch-count" id="batchCount">已选 0 个</span>
+        <div class="batch-actions">
+          <select id="batchMoveSelect" class="batch-select">
+            <option value="">移动到...</option>
+            <option value="todo">待办事项</option>
+            <option value="in-progress">进行中</option>
+            <option value="done">已完成</option>
+          </select>
+          <button class="secondary-btn" id="batchMoveBtn" disabled>移动</button>
+          <button class="danger-btn" id="batchDeleteBtn" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            删除
+          </button>
+          <button class="text-btn" id="batchExitBtn">退出</button>
         </div>
       </div>
-      <div class="board-container" id="boardContainer">
-        <!-- Columns rendered by JS -->
-      </div>
-    </div>
+     <div class="board-container" id="boardContainer">
+       <!-- Columns rendered by JS -->
+     </div>
 
-    <!-- AI Panel Sidebar -->
-    <aside class="ai-sidebar" id="aiPanel">
-      <!-- Rendered by AI module -->
-    </aside>
-  </div>
+      <!-- Timeline View -->
+      <div class="view-container" id="viewTimeline" style="display:none"></div>
+
+      <!-- Stats View -->
+      <div class="view-container" id="viewStats" style="display:none"></div>
+
+   </div>
+
+   <!-- AI Panel Sidebar -->
+   <aside class="ai-sidebar" id="aiPanel">
+     <!-- Rendered by AI module -->
+   </aside>
+ </div>
 
   <!-- Task Modal -->
   <div class="modal-overlay" id="taskModal">
